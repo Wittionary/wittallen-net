@@ -1,0 +1,14 @@
+/* lightweight adjustments to concrete.css to give it a lil more pazazz! */
+:root {
+  --fg: #111;
+  --bg: #fff;
+}
+
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #D6D6D6;
+    --bg: #222529;
+    --accent: #78B6AD;
+  }
+}

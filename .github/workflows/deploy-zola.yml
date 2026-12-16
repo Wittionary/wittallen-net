@@ -68,7 +68,7 @@ jobs:
 
                 # Create the year folder and its index page if it does not exist
                 if [[ ! -d "$year_dir" ]]; then
-                  mkdir -p "$year_dir"
+                  mkdir -vp "$year_dir"
                   cat > "$year_dir/_index.md" <<EOF
             ---
             transparent: true
@@ -78,7 +78,7 @@ jobs:
 
                 # Same for month
                 if [[ ! -d "$month_dir" ]]; then
-                  mkdir -p "$month_dir"
+                  mkdir -vp "$month_dir"
                   cat > "$month_dir/_index.md" <<EOF
             ---
             transparent: true

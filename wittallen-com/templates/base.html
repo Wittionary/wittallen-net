@@ -10,11 +10,11 @@
         {% endblock %}
         <title>{{ config.title }}{% if config.title %} | {{ config.title }}{% endif %}</title>
 
-        <!--<link rel="preload" href="{{ get_url(path='css/style.css') }}" as="style">-->
-        <!--<link rel="stylesheet preconnect" href="https://raw.githack.com/Speyll/suCSS/main/reset-min.css" crossorigin="anonymous">
-        <link rel="stylesheet preconnect" href="https://raw.githack.com/Speyll/suCSS/main/suCSS-min.css" crossorigin="anonymous">-->
-        <link rel="stylesheet" type="text/css" href="{{ get_url(path='/concrete.min.css', trailing_slash=false) | safe }}"/>
-        <link rel="stylesheet" type="text/css" href="{{ get_url(path='/witt-tweaks.css', trailing_slash=false) | safe }}"/>
+        <link rel="preload" href="{{ get_url(path='css/style.css') }}" as="style">
+        <link rel="stylesheet preconnect" href="{{ get_url(path='/reset-min.css', trailing_slash=false) | safe }}" crossorigin="anonymous">
+        <link rel="stylesheet preconnect" href="{{ get_url(path='/suCSS-min.css', trailing_slash=false) | safe }}" crossorigin="anonymous">
+        <!--<link rel="stylesheet" type="text/css" href="{{ get_url(path='/concrete.min.css', trailing_slash=false) | safe }}"/>-->
+        <link rel="stylesheet" type="text/css" href="{{ get_url(path='/tweaks.css', trailing_slash=false) | safe }}"/>
         <link rel="me" href="https://fosstodon.org/@witt">
 
         <script async src="https://plausible.io/js/pa-pC48_GrbOxtGb_4BXniZv.js"></script>

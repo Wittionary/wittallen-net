@@ -52,12 +52,14 @@ jobs:
         shell: bash
         run: |
             # Treat unmatched globs as empty so the loop safely skips if there are no posts
-            shopt -s nullglob
+            # shopt -s nullglob
 
-            for post in blog-test/*.md; do
+            base_dir = "$GITHUB_WORKSPACE/wittallen-com/content"
+            for post in $base_dir/blog-test/*.md; do
               # Get just the filename, without the directory path
+              echo "POST: $post"
               filename="$(basename "$post")"
-              # Match filenames like YYYY-MM-DD-post-title.md and extract year/month
+              # Match filenames (YYYY-MM-DD-post-title.md) and extract year/month
               if [[ "$filename" =~ ^([0-9]{4})-([0-9]{2})-[0-9]{2}-(.+)\.md$ ]]; then
                 year="${BASH_REMATCH[1]}"
                 month="${BASH_REMATCH[2]}"
@@ -75,8 +77,7 @@ jobs:
             EOF
                 fi
 
-                # Create the month folder and its index page if it does not exist
-                # The index is marked to stay transparent / unrendered
+                # Same for month
                 if [[ ! -d "$month_dir" ]]; then
                   mkdir -p "$month_dir"
                   cat > "$month_dir/_index.md" <<EOF
@@ -87,7 +88,7 @@ jobs:
             EOF
                 fi
 
-                mv "$post" "$month_dir/$filename"
+                mv -v "$post" "$month_dir/$filename"
               fi
             done
 

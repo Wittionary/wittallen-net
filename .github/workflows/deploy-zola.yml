@@ -54,7 +54,7 @@ jobs:
             # Treat unmatched globs as empty so the loop safely skips if there are no posts
             # shopt -s nullglob
 
-            base_dir = "$GITHUB_WORKSPACE/wittallen-com/content"
+            base_dir="$GITHUB_WORKSPACE/wittallen-com/content"
             for post in $base_dir/blog-test/*.md; do
               # Get just the filename, without the directory path
               echo "POST: $post"

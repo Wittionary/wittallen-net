@@ -51,8 +51,7 @@ jobs:
       - name: Organize posts
         shell: bash
         run: |
-            # Treat unmatched globs as empty so the loop safely skips if there are no posts
-            # shopt -s nullglob
+            shopt -s nullglob
 
             base_dir="$GITHUB_WORKSPACE/wittallen-com/content"
             for post in $base_dir/blog-test/*.md; do

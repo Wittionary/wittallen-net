@@ -54,7 +54,7 @@ jobs:
             shopt -s nullglob
 
             base_dir="$GITHUB_WORKSPACE/wittallen-com/content"
-            for post in $base_dir/blog-test/*.md; do
+            for post in $base_dir/blog-test/blog-posts/*.md; do
               # Get just the filename, without the directory path
               echo "POST: $post"
               filename="$(basename "$post")"
@@ -63,7 +63,7 @@ jobs:
                 year="${BASH_REMATCH[1]}"
                 month="${BASH_REMATCH[2]}"
 
-                year_dir="blog-test/$year"
+                year_dir="$base_dir/blog-test/blog-posts/$year"
                 month_dir="$year_dir/$month"
 
                 # Create the year folder and its index page if it does not exist

@@ -48,14 +48,14 @@ jobs:
       - name: List contents
         run: ls -R $GITHUB_WORKSPACE/wittallen-com/content/blog-staging/
 
-      - name: Organize posts
+      - name: Organize and stage posts
         shell: bash
         run: |
             shopt -s nullglob
 
+            base_dir="$GITHUB_WORKSPACE/wittallen-com/content"
             # Remove git tracked posts in favor of artifact posts
             rm -r $base_dir/blog/2*
-            base_dir="$GITHUB_WORKSPACE/wittallen-com/content"
 
             for post in $base_dir/blog-staging/blog-posts/*.md; do
               # Get just the filename, without the directory path

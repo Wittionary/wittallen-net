@@ -37,16 +37,16 @@ jobs:
           github-token: ${{ secrets.BLOG_POST_READER_TOKEN }}
           repository: wittionary/obsidian-vaults
           pattern: blog-posts*
-          # path: wittallen-com/content/blog-test/
+          # path: wittallen-com/content/blog-staging/
           run-id: ${{ steps.get-blog-posts-run.outputs.run_id }}
 
       - name: Extract blog posts
         run: |
-          mkdir $GITHUB_WORKSPACE/wittallen-com/content/blog-test/
-          tar -xzf blog-posts.tar.gz -C $GITHUB_WORKSPACE/wittallen-com/content/blog-test/
+          mkdir $GITHUB_WORKSPACE/wittallen-com/content/blog-staging/
+          tar -xzf blog-posts.tar.gz -C $GITHUB_WORKSPACE/wittallen-com/content/blog-staging/
 
       - name: List contents
-        run: ls -R $GITHUB_WORKSPACE/wittallen-com/content/blog-test/
+        run: ls -R $GITHUB_WORKSPACE/wittallen-com/content/blog-staging/
 
       - name: Organize posts
         shell: bash
@@ -54,7 +54,7 @@ jobs:
             shopt -s nullglob
 
             base_dir="$GITHUB_WORKSPACE/wittallen-com/content"
-            for post in $base_dir/blog-test/blog-posts/*.md; do
+            for post in $base_dir/blog-staging/blog-posts/*.md; do
               # Get just the filename, without the directory path
               echo "POST: $post"
               filename="$(basename "$post")"
@@ -63,12 +63,14 @@ jobs:
                 year="${BASH_REMATCH[1]}"
                 month="${BASH_REMATCH[2]}"
 
-                year_dir="$base_dir/blog-test/blog-posts/$year"
+                # Remove git tracked posts in favor of artifact posts
+                rm -r $base_dir/blog/2*
+                year_dir="$base_dir/blog/$year"
                 month_dir="$year_dir/$month"
 
                 # Create the year folder and its index page if it does not exist
                 if [[ ! -d "$year_dir" ]]; then
-                  mkdir -vp "$year_dir"
+                  mkdir -p "$year_dir"
                   cat > "$year_dir/_index.md" <<EOF
             ---
             transparent: true
@@ -78,7 +80,7 @@ jobs:
 
                 # Same for month
                 if [[ ! -d "$month_dir" ]]; then
-                  mkdir -vp "$month_dir"
+                  mkdir -p "$month_dir"
                   cat > "$month_dir/_index.md" <<EOF
             ---
             transparent: true

@@ -16,3 +16,5 @@ zola serve
 ```
 3. open [localhost:1111](http://127.0.0.1:1111)
 
+## notes to self
+All sub-directories and files within sub-directories of `./wittallen-com/content/blog/` are published via CI. These remain tracked in git just for local development and testing.

@@ -53,7 +53,10 @@ jobs:
         run: |
             shopt -s nullglob
 
+            # Remove git tracked posts in favor of artifact posts
+            rm -r $base_dir/blog/2*
             base_dir="$GITHUB_WORKSPACE/wittallen-com/content"
+
             for post in $base_dir/blog-staging/blog-posts/*.md; do
               # Get just the filename, without the directory path
               echo "POST: $post"
@@ -63,8 +66,6 @@ jobs:
                 year="${BASH_REMATCH[1]}"
                 month="${BASH_REMATCH[2]}"
 
-                # Remove git tracked posts in favor of artifact posts
-                rm -r $base_dir/blog/2*
                 year_dir="$base_dir/blog/$year"
                 month_dir="$year_dir/$month"
 
